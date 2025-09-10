@@ -1,60 +1,78 @@
-import { useEffect, useState } from 'react';
-import { getFlowers } from './services/apiService';
 import './App.css';
-
-interface Flower {
-  _id: string;
-  name: string;
-  description: string;
-  price: number;
-  image: string;
-  shop: string;
-}
+import { useState } from 'react';
+import FlowerShop from './pages/FlowerShopPage';
+import CartPage from './pages/CartPage';
+import CheckoutPage from './pages/CheckoutPage';
+import { createOrder } from './services/apiService';
+import type { CartItem, OrderData } from './types';
 
 function App() {
-  const [flowers, setFlowers] = useState<Flower[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const [currentPage, setCurrentPage] = useState<'shop' | 'cart' | 'checkout'>(
+    'shop',
+  );
 
-  useEffect(() => {
-    const fetchFlowers = async () => {
-      try {
-        const fetchedFlowers = await getFlowers();
-        setFlowers(fetchedFlowers);
-      } catch (err) {
-        setError('Failed to fetch flowers. Please check your backend connection.');
-        console.error(err);
-      } finally {
-        setLoading(false);
+  const addToCart = (flower: { _id: string; name: string; price: number }) => {
+    setCartItems((prevItems) => {
+      const itemExists = prevItems.find((item) => item._id === flower._id);
+      if (itemExists) {
+        return prevItems.map((item) =>
+          item._id === flower._id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item,
+        );
+      } else {
+        return [...prevItems, { ...flower, quantity: 1 }];
       }
-    };
+    });
+  };
 
-    fetchFlowers();
-  }, []);
-
-  if (loading) {
-    return <div>Завантаження квітів...</div>;
-  }
-
-  if (error) {
-    return <div>Помилка: {error}</div>;
-  }
+  const handleOrderSubmit = async (orderData: OrderData) => {
+    console.log('Дані, що відправляються на бекенд:', orderData);
+    try {
+      const response = await createOrder(orderData);
+      console.log('Відповідь від бекенду:', response);
+      alert('Замовлення успішно оформлено!');
+      setCartItems([]);
+      setCurrentPage('shop');
+    } catch (error) {
+      console.error('Помилка при оформленні замовлення:', error);
+      alert('Не вдалося оформити замовлення. Спробуйте пізніше.');
+    }
+  };
 
   return (
-    <div className="container">
-      <h1>Наші Квіти</h1>
-      <div className="flower-list">
-        {flowers.map((flower) => (
-          <div key={flower._id} className="flower-card">
-            <img src={flower.image} alt={flower.name} className="flower-image" />
-            <h2>{flower.name}</h2>
-            <p>{flower.description}</p>
-            <p>Ціна: {flower.price} грн</p>
-            <p>Магазин: {flower.shop}</p>
-          </div>
-        ))}
-      </div>
-    </div>
+    <>
+      <header>
+        <nav>
+          <button onClick={() => setCurrentPage('shop')}>Магазин</button>
+          <button onClick={() => setCurrentPage('cart')}>
+            Кошик ({cartItems.length})
+          </button>
+          {cartItems.length > 0 && (
+            <button onClick={() => setCurrentPage('checkout')}>
+              Оформити замовлення
+            </button>
+          )}
+        </nav>
+      </header>
+      <main>
+        {currentPage === 'shop' && <FlowerShop onAddToCart={addToCart} />}
+        {currentPage === 'cart' && (
+          <CartPage
+            cartItems={cartItems}
+            onCheckout={() => setCurrentPage('checkout')}
+          />
+        )}
+        {currentPage === 'checkout' && (
+          <CheckoutPage
+            cartItems={cartItems}
+            onOrderSubmit={handleOrderSubmit}
+          />
+        )}
+      </main>
+      <footer></footer>
+    </>
   );
 }
 
