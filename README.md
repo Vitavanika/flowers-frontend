@@ -1,69 +1,102 @@
-# React + TypeScript + Vite
+---
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+🌸 Flower Delivery — Навчальний проєкт
 
-Currently, two official plugins are available:
+Це навчальний React-застосунок, створений як тестове завдання. Мета — реалізувати базовий функціонал квіткового інтернет-магазину з адаптивним дизайном, кошиком, оформленням замовлення та підтвердженням.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## Expanding the ESLint configuration
+📦 Функціонал
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- 🔍 Перегляд квітів у вигляді карток з фото, описом, ціною
+- 🛒 Додавання квітів до кошика, редагування кількості, видалення
+- 📋 Оформлення замовлення з формою клієнта
+- ✅ Підтвердження замовлення з деталями та статусом
+- 🔄 Сортування квітів:
+  - За назвою (А–Я)
+  - За ціною (↑ та ↓)
+- 📄 Пагінація: 2 повні рядки квіток на сторінку, адаптивна кількість карток
+- 📱 Адаптивний дизайн для мобільних, планшетів та десктопів
+- 💾 Збереження кошика в localStorage
+- ⚠️ Обробка помилок при запитах до API
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+🛠️ Технології
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- React + TypeScript
+- Axios — для запитів до бекенду
+- CSS Modules — для стилізації компонентів
+- Responsive Layout — через media queries
+- LocalStorage — для збереження кошика
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+🚀 Запуск проєкту
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+bash
+
+Клонування репозиторію
+git clone ..
+cd flowers-frontend
+
+Встановлення залежностей
+npm install
+
+Запуск локального сервера
+npm run dev
+
+
+> ⚠️ API використовує бекенд, розгорнутий на Render:  
+> https://flowers-backend-j5fm.onrender.com/api
+
+---
+
+📚 Структура проєкту
+
+
+src/
+
+├── components/         # UI-компоненти (Header, Footer, FlowerCard, тощо)
+
+├── pages/              # Сторінки (Shop, Cart, Checkout, Summary)
+
+├── services/           # API-запити через Axios
+
+├── types/              # Типи TypeScript
+
+├── App.tsx             # Головний компонент
+
+├── main.tsx            # Точка входу
+
+
+---
+
+🎓 Призначення
+
+Цей проєкт створено як тестове завдання для оцінки навичок роботи з React, TypeScript, адаптивною версткою, управлінням станом та інтеграцією з API.  
+Він не є комерційним продуктом і використовується виключно в навчальних цілях.
+
+---
+
+📬 Зв'язок
+
+Автор: Tetiana Viienko
+
+---
+
+🧠 Ідеї для розширення
+
+- Фільтри за категоріями (наприклад, “Сезонні”, “Троянди”)
+- Темна тема
+- Сторінка “Улюблені квіти”
+- Історія замовлень
+- Email-підтвердження
+- Адмін-панель
+
+---
+
+Дякую за перегляд!
+
+
+---
