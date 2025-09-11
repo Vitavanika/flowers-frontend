@@ -15,10 +15,10 @@ const Header: FC<HeaderProps> = ({ onNavigate, cartItemCount }) => {
           Магазин
         </button>
         <button className="nav-button" onClick={() => onNavigate('cart')}>
-          Кошик ({cartItemCount})
+          🛒 Кошик ({cartItemCount})
         </button>
         {cartItemCount > 0 && (
-          <button onClick={() => onNavigate('checkout')}>
+          <button className="nav-button" onClick={() => onNavigate('checkout')}>
             Оформити замовлення
           </button>
         )}

@@ -1,5 +1,5 @@
 import './App.css';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Header from './components/Header/Header';
 import Footer from './components/Footer/Footer';
 import FlowerShop from './pages/FlowerShopPage';
@@ -8,39 +8,47 @@ import CheckoutPage from './pages/CheckoutPage';
 import OrderSummaryPage from './pages/OrderSummaryPage';
 import type { OrderResponseWithItems } from './pages/OrderSummaryPage';
 import { createOrder } from './services/apiService';
-import type { CartItem, OrderData, FlowerDetails } from './types';
+import type { CartItem, OrderData, FlowerDetails, Page } from './types';
 
 function App() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
-  const [currentPage, setCurrentPage] = useState<
-    'shop' | 'cart' | 'checkout' | 'summary'
-  >('shop');
+  const [currentPage, setCurrentPage] = useState<Page>('shop');
   const [lastOrder, setLastOrder] = useState<OrderResponseWithItems | null>(
     null,
   );
 
+  useEffect(() => {
+    const storedCart = localStorage.getItem('cartItems');
+    if (storedCart) {
+      setCartItems(JSON.parse(storedCart));
+    }
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem('cartItems', JSON.stringify(cartItems));
+  }, [cartItems]);
+
   const addToCart = (flower: FlowerDetails) => {
     setCartItems((prevItems) => {
       const itemExists = prevItems.find((item) => item._id === flower._id);
-      if (itemExists) {
-        return prevItems.map((item) =>
-          item._id === flower._id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item,
-        );
-      } else {
-        return [...prevItems, { ...flower, quantity: 1 }];
-      }
+      return itemExists
+        ? prevItems.map((item) =>
+            item._id === flower._id
+              ? { ...item, quantity: item.quantity + 1 }
+              : item,
+          )
+        : [...prevItems, { ...flower, quantity: 1 }];
     });
   };
 
   const updateQuantity = (id: string, newQuantity: number) => {
-    setCartItems((prevItems) => {
-      const newItems = prevItems.map((item) =>
-        item._id === id ? { ...item, quantity: newQuantity } : item,
-      );
-      return newItems.filter((item) => item.quantity > 0);
-    });
+    setCartItems((prevItems) =>
+      prevItems
+        .map((item) =>
+          item._id === id ? { ...item, quantity: newQuantity } : item,
+        )
+        .filter((item) => item.quantity > 0),
+    );
   };
 
   const removeFromCart = (id: string) => {
@@ -48,21 +56,20 @@ function App() {
   };
 
   const clearCart = () => {
-    setCartItems([]);
+    if (window.confirm('Ви впевнені, що хочете очистити кошик?')) {
+      setCartItems([]);
+    }
   };
 
   const handleOrderSubmit = async (orderData: OrderData) => {
-    console.log('Дані, що відправляються на бекенд:', orderData);
     try {
       const response = await createOrder(orderData);
-      console.log('Відповідь від бекенду:', response);
       alert('Замовлення успішно оформлено!');
-
       setLastOrder(response as OrderResponseWithItems);
       setCartItems([]);
       setCurrentPage('summary');
     } catch (error) {
-      console.error('Помилка при оформленні замовлення:', error);
+      console.error('Error creating order:', error);
       alert('Не вдалося оформити замовлення. Спробуйте пізніше.');
     }
   };
@@ -75,7 +82,13 @@ function App() {
         return (
           <CartPage
             cartItems={cartItems}
-            onCheckout={() => setCurrentPage('checkout')}
+            onCheckout={() => {
+              if (cartItems.length === 0) {
+                alert('Ваш кошик порожній!');
+                return;
+              }
+              setCurrentPage('checkout');
+            }}
             updateQuantity={updateQuantity}
             removeFromCart={removeFromCart}
             clearCart={clearCart}
@@ -88,14 +101,13 @@ function App() {
             onOrderSubmit={handleOrderSubmit}
           />
         );
-      case 'summary': {
+      case 'summary':
         return (
           <OrderSummaryPage
             order={lastOrder}
             onGoHome={() => setCurrentPage('shop')}
           />
         );
-      }
       default:
         return null;
     }

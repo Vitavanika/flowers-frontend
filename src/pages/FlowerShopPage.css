@@ -1,0 +1,83 @@
+.flower-shop-container {
+    max-width: 1200px;
+    padding: 1rem;
+    text-align: center;
+}
+
+.flower-shop-container h1 {
+    margin-bottom: 2rem;
+    font-size: 2.5rem;
+    color: #333;
+}
+
+.sort-controls {
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    align-items: center;
+}
+
+.sort-controls select {
+    padding: 0.5rem;
+    font-size: 1rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.error-message {
+    color: #e74c3c;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.flower-gallery {
+    display: grid;
+    gap: 30px;
+    justify-content: center;
+    margin-bottom: 2rem;
+    grid-template-columns: repeat(1, 1fr);
+}
+
+@media (min-width: 590px) and (max-width: 840px) {
+    .flower-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 840px) and (max-width: 1140px) {
+    .flower-gallery {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 1140px) {
+    .flower-gallery {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.page-btn {
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    border: none;
+    background-color: #eee;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.page-btn:hover {
+    background-color: #ddd;
+}
+
+.page-btn.active {
+    background-color: #4CAF50;
+    color: white;
+}

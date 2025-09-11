@@ -1,4 +1,3 @@
-// Інтерфейс для даних про квітку
 export interface Flower {
   _id: string;
   name: string;
@@ -8,16 +7,12 @@ export interface Flower {
   shop: string;
 }
 
-// Інтерфейс для елемента в кошику
-export interface CartItem {
-  _id: string;
-  name: string;
-  price: number;
+export type FlowerDetails = Pick<Flower, '_id' | 'name' | 'price' | 'image'>;
+
+export interface CartItem extends FlowerDetails {
   quantity: number;
-  image: string;
 }
 
-// Інтерфейс для даних клієнта
 export interface CustomerData {
   name: string;
   email: string;
@@ -25,28 +20,28 @@ export interface CustomerData {
   address: string;
 }
 
-// Інтерфейс для елемента замовлення
 export interface OrderItem {
   flowerId: string;
   quantity: number;
 }
 
-// Інтерфейс для даних замовлення
+export type OrderStatus =
+  | 'pending'
+  | 'confirmed'
+  | 'shipped'
+  | 'delivered'
+  | 'cancelled';
+
 export interface OrderData {
   _id?: string;
   flowers: OrderItem[];
   customer: CustomerData;
   totalPrice: number;
+  status?: OrderStatus;
 }
 
-export interface FlowerDetails {
-  _id: string;
-  name: string;
-  price: number;
-  image: string;
-}
-
-export type Page = 'shop' | 'cart' | 'checkout' | 'summary';
 export interface OrderResponse extends OrderData {
   _id: string;
 }
+
+export type Page = 'shop' | 'cart' | 'checkout' | 'summary';

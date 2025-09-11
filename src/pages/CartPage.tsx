@@ -22,6 +22,7 @@ const CartPage: FC<CartPageProps> = ({
     (sum, item) => sum + item.price * item.quantity,
     0,
   );
+  const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
     <div className="cart-page-container">
@@ -30,6 +31,7 @@ const CartPage: FC<CartPageProps> = ({
         <p>Ваш кошик порожній.</p>
       ) : (
         <>
+          <p className="cart-total-items">Усього товарів: {totalItems}</p>
           <div className="cart-items-list">
             {cartItems.map((item) => (
               <CartItem
@@ -42,12 +44,14 @@ const CartPage: FC<CartPageProps> = ({
           </div>
           <div className="cart-summary">
             <h3>Загальна сума: {total.toFixed(2)} грн</h3>
-            <button className="clear-cart-btn" onClick={clearCart}>
-              Очистити кошик
-            </button>
-            <button className="checkout-btn" onClick={onCheckout}>
-              Оформити замовлення
-            </button>
+            <div className="cart-summary-actions">
+              <button className="clear-cart-btn" onClick={clearCart}>
+                Очистити кошик
+              </button>
+              <button className="checkout-btn" onClick={onCheckout}>
+                Оформити замовлення
+              </button>
+            </div>
           </div>
         </>
       )}

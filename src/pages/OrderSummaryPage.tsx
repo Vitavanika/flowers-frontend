@@ -1,6 +1,7 @@
 import type { FC } from 'react';
 import type { OrderResponse, CartItem, CustomerData } from '../types';
 import OrderSummary from '../components/OrderSummary/OrderSummary';
+import './OrderSummaryPage.css';
 
 export interface OrderResponseWithItems extends OrderResponse {
   data: {
@@ -31,7 +32,9 @@ const OrderSummaryPage: FC<OrderSummaryPageProps> = ({ order, onGoHome }) => {
       <div className="summary-container">
         <h1>Помилка</h1>
         <p>Немає даних про замовлення.</p>
-        <button onClick={onGoHome}>Повернутись на головну</button>
+        <button className="btn btn-primary" onClick={onGoHome}>
+          Повернутись на головну
+        </button>
       </div>
     );
   }
@@ -44,15 +47,36 @@ const OrderSummaryPage: FC<OrderSummaryPageProps> = ({ order, onGoHome }) => {
     image: item.flowerId.image,
   }));
 
+  const { customer, _id, status } = order.data;
+
   return (
     <div className="summary-container">
       <h1>Дякуємо за ваше замовлення!</h1>
-      <p>Номер замовлення: {order.data._id}</p>
+      <p>
+        <strong>Номер замовлення:</strong> {_id}
+      </p>
+      <p>
+        <strong>Статус:</strong> {status}
+      </p>
+      <p>
+        <strong>Ім'я:</strong> {customer.name}
+      </p>
+      <p>
+        <strong>Email:</strong> {customer.email}
+      </p>
+      <p>
+        <strong>Телефон:</strong> {customer.phone}
+      </p>
+      <p>
+        <strong>Адреса доставки:</strong> {customer.address}
+      </p>
       <OrderSummary
         items={itemsWithDetails}
         totalPrice={order.data.totalPrice}
       />
-      <button onClick={onGoHome}>Повернутись на головну</button>{' '}
+      <button className="btn btn-primary" onClick={onGoHome}>
+        Повернутись на головну
+      </button>
     </div>
   );
 };
