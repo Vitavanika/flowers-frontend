@@ -48,7 +48,7 @@ const CheckoutForm: FC<CheckoutFormProps> = ({ cartItems, onOrderSubmit }) => {
     <form onSubmit={handleSubmit} className="checkout-form">
       <h2>Контактні дані</h2>
       <div>
-        <label htmlFor="name">І'мя:</label>
+        <label htmlFor="name">Ім'я:</label>
         <input
           id="name"
           type="text"
