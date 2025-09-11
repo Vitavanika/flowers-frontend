@@ -1,5 +1,7 @@
 import './App.css';
 import { useState } from 'react';
+import Header from './components/Header/Header';
+import Footer from './components/Footer/Footer';
 import FlowerShop from './pages/FlowerShopPage';
 import CartPage from './pages/CartPage';
 import CheckoutPage from './pages/CheckoutPage';
@@ -41,38 +43,35 @@ function App() {
     }
   };
 
-  return (
-    <>
-      <header>
-        <nav>
-          <button onClick={() => setCurrentPage('shop')}>Магазин</button>
-          <button onClick={() => setCurrentPage('cart')}>
-            Кошик ({cartItems.length})
-          </button>
-          {cartItems.length > 0 && (
-            <button onClick={() => setCurrentPage('checkout')}>
-              Оформити замовлення
-            </button>
-          )}
-        </nav>
-      </header>
-      <main>
-        {currentPage === 'shop' && <FlowerShop onAddToCart={addToCart} />}
-        {currentPage === 'cart' && (
+  const renderPage = () => {
+    switch (currentPage) {
+      case 'shop':
+        return <FlowerShop onAddToCart={addToCart} />;
+      case 'cart':
+        return (
           <CartPage
             cartItems={cartItems}
             onCheckout={() => setCurrentPage('checkout')}
           />
-        )}
-        {currentPage === 'checkout' && (
+        );
+      case 'checkout':
+        return (
           <CheckoutPage
             cartItems={cartItems}
             onOrderSubmit={handleOrderSubmit}
           />
-        )}
-      </main>
-      <footer></footer>
-    </>
+        );
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <div className="app-container">
+      <Header onNavigate={setCurrentPage} cartItemCount={cartItems.length} />
+      <main className="main-content">{renderPage()}</main>
+      <Footer />
+    </div>
   );
 }
 

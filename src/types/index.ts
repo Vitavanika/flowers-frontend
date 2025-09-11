@@ -36,3 +36,5 @@ export interface OrderData {
   customer: CustomerData;
   totalPrice: number;
 }
+
+export type Page = 'shop' | 'cart' | 'checkout';

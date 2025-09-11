@@ -1,8 +1,9 @@
 import type { FC } from 'react';
-import type { CartItem } from '../types';
+import type { CartItem as CartItemType } from '../types';
+import CartItem from '../components/CartItem/CartItem';
 
 interface CartPageProps {
-  cartItems: CartItem[];
+  cartItems: CartItemType[];
   onCheckout: () => void;
 }
 
@@ -13,27 +14,24 @@ const CartPage: FC<CartPageProps> = ({ cartItems, onCheckout }) => {
   );
 
   return (
-    <div className="cart-container">
+    <div className="cart-page-container">
       <h1>Кошик</h1>
       {cartItems.length === 0 ? (
-        <p>Твій кошик порожній.</p>
+        <p>Ваш кошик порожній.</p>
       ) : (
-        <div className="cart-list">
-          {cartItems.map((item) => (
-            <div key={item._id} className="cart-item">
-              <h3>{item.name}</h3>
-              <p>Ціна: {item.price} грн</p>
-              <p>Кількість: {item.quantity}</p>
-              <p>Сума: {(item.price * item.quantity).toFixed(2)} грн</p>
-            </div>
-          ))}
-          <div className="cart-total">
-            <h2>Загальна сума: {total.toFixed(2)} грн</h2>
-            <button onClick={onCheckout} className="checkout-btn">
+        <>
+          <div className="cart-items-list">
+            {cartItems.map((item) => (
+              <CartItem key={item._id} item={item} />
+            ))}
+          </div>
+          <div className="cart-summary">
+            <h3>Загальна сума: {total.toFixed(2)} грн</h3>
+            <button className="checkout-btn" onClick={onCheckout}>
               Оформити замовлення
             </button>
           </div>
-        </div>
+        </>
       )}
     </div>
   );

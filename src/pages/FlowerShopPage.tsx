@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getFlowers } from '../services/apiService';
-import FlowerCard from '../components/FlowerCard';
+import FlowerCard from '../components/FlowerCard/FlowerCard';
 import type { Flower } from '../types';
 
 interface FlowerShopProps {
@@ -39,13 +39,21 @@ const FlowerShop: React.FC<FlowerShopProps> = ({ onAddToCart }) => {
   }
 
   return (
-    <div className="container">
-      <h1>Наш Магазин Квітів</h1>
-      <div className="flower-list">
-        {flowers.map((flower) => (
-          <FlowerCard key={flower._id} {...flower} onAddToCart={onAddToCart} />
-        ))}
-      </div>
+    <div className="flower-shop-container">
+      <h1>Квітковий магазин</h1>
+      {loading && <p>Завантаження квітів...</p>}
+      {error && <p>Помилка завантаження: {error}</p>}
+      {flowers.length > 0 && (
+        <div className="flower-gallery">
+          {flowers.map((flower) => (
+            <FlowerCard
+              key={flower._id}
+              flower={flower}
+              onAddToCart={onAddToCart}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 };

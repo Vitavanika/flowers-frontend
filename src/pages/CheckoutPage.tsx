@@ -13,7 +13,10 @@ const CheckoutPage: FC<CheckoutPageProps> = ({ cartItems, onOrderSubmit }) => {
   const [phone, setPhone] = useState('');
   const [address, setAddress] = useState('');
 
-  const total = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const total = cartItems.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0,
+  );
 
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
@@ -44,6 +47,23 @@ const CheckoutPage: FC<CheckoutPageProps> = ({ cartItems, onOrderSubmit }) => {
   return (
     <div className="checkout-container">
       <h1>Оформлення замовлення</h1>
+      <div className="checkout-summary">
+        <h2>Ваше замовлення</h2>
+        {cartItems.length === 0 ? (
+          <p>Ваш кошик порожній.</p>
+        ) : (
+          <ul>
+            {cartItems.map((item) => (
+              <li key={item._id}>
+                {item.name} x {item.quantity} -{' '}
+                {(item.price * item.quantity).toFixed(2)} грн
+              </li>
+            ))}
+          </ul>
+        )}
+        <h3>Загальна сума: {total.toFixed(2)} грн</h3>
+      </div>
+
       <form onSubmit={handleSubmit} className="checkout-form">
         <h2>Контактні дані</h2>
         <div>
