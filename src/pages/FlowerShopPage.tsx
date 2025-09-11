@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { getFlowers } from '../services/apiService';
 import FlowerCard from '../components/FlowerCard/FlowerCard';
-import type { Flower } from '../types';
+import type { Flower, FlowerDetails } from '../types';
 
 interface FlowerShopProps {
-  onAddToCart: (flower: { _id: string; name: string; price: number }) => void;
+  onAddToCart: (flower: FlowerDetails) => void;
 }
 
 const FlowerShop: React.FC<FlowerShopProps> = ({ onAddToCart }) => {

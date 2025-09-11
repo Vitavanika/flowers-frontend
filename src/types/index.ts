@@ -14,6 +14,7 @@ export interface CartItem {
   name: string;
   price: number;
   quantity: number;
+  image: string;
 }
 
 // Інтерфейс для даних клієнта
@@ -32,9 +33,20 @@ export interface OrderItem {
 
 // Інтерфейс для даних замовлення
 export interface OrderData {
+  _id?: string;
   flowers: OrderItem[];
   customer: CustomerData;
   totalPrice: number;
 }
 
-export type Page = 'shop' | 'cart' | 'checkout';
+export interface FlowerDetails {
+  _id: string;
+  name: string;
+  price: number;
+  image: string;
+}
+
+export type Page = 'shop' | 'cart' | 'checkout' | 'summary';
+export interface OrderResponse extends OrderData {
+  _id: string;
+}

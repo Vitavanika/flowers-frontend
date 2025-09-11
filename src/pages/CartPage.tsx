@@ -1,13 +1,23 @@
 import type { FC } from 'react';
 import type { CartItem as CartItemType } from '../types';
 import CartItem from '../components/CartItem/CartItem';
+import './CartPage.css';
 
 interface CartPageProps {
   cartItems: CartItemType[];
   onCheckout: () => void;
+  updateQuantity: (id: string, newQuantity: number) => void;
+  removeFromCart: (id: string) => void;
+  clearCart: () => void;
 }
 
-const CartPage: FC<CartPageProps> = ({ cartItems, onCheckout }) => {
+const CartPage: FC<CartPageProps> = ({
+  cartItems,
+  onCheckout,
+  updateQuantity,
+  removeFromCart,
+  clearCart,
+}) => {
   const total = cartItems.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0,
@@ -22,11 +32,19 @@ const CartPage: FC<CartPageProps> = ({ cartItems, onCheckout }) => {
         <>
           <div className="cart-items-list">
             {cartItems.map((item) => (
-              <CartItem key={item._id} item={item} />
+              <CartItem
+                key={item._id}
+                item={item}
+                updateQuantity={updateQuantity}
+                removeFromCart={removeFromCart}
+              />
             ))}
           </div>
           <div className="cart-summary">
             <h3>Загальна сума: {total.toFixed(2)} грн</h3>
+            <button className="clear-cart-btn" onClick={clearCart}>
+              Очистити кошик
+            </button>
             <button className="checkout-btn" onClick={onCheckout}>
               Оформити замовлення
             </button>

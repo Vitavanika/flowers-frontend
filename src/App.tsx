@@ -5,16 +5,21 @@ import Footer from './components/Footer/Footer';
 import FlowerShop from './pages/FlowerShopPage';
 import CartPage from './pages/CartPage';
 import CheckoutPage from './pages/CheckoutPage';
+import OrderSummaryPage from './pages/OrderSummaryPage';
+import type { OrderResponseWithItems } from './pages/OrderSummaryPage';
 import { createOrder } from './services/apiService';
-import type { CartItem, OrderData } from './types';
+import type { CartItem, OrderData, FlowerDetails } from './types';
 
 function App() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
-  const [currentPage, setCurrentPage] = useState<'shop' | 'cart' | 'checkout'>(
-    'shop',
+  const [currentPage, setCurrentPage] = useState<
+    'shop' | 'cart' | 'checkout' | 'summary'
+  >('shop');
+  const [lastOrder, setLastOrder] = useState<OrderResponseWithItems | null>(
+    null,
   );
 
-  const addToCart = (flower: { _id: string; name: string; price: number }) => {
+  const addToCart = (flower: FlowerDetails) => {
     setCartItems((prevItems) => {
       const itemExists = prevItems.find((item) => item._id === flower._id);
       if (itemExists) {
@@ -29,14 +34,33 @@ function App() {
     });
   };
 
+  const updateQuantity = (id: string, newQuantity: number) => {
+    setCartItems((prevItems) => {
+      const newItems = prevItems.map((item) =>
+        item._id === id ? { ...item, quantity: newQuantity } : item,
+      );
+      return newItems.filter((item) => item.quantity > 0);
+    });
+  };
+
+  const removeFromCart = (id: string) => {
+    setCartItems((prevItems) => prevItems.filter((item) => item._id !== id));
+  };
+
+  const clearCart = () => {
+    setCartItems([]);
+  };
+
   const handleOrderSubmit = async (orderData: OrderData) => {
     console.log('Дані, що відправляються на бекенд:', orderData);
     try {
       const response = await createOrder(orderData);
       console.log('Відповідь від бекенду:', response);
       alert('Замовлення успішно оформлено!');
+
+      setLastOrder(response as OrderResponseWithItems);
       setCartItems([]);
-      setCurrentPage('shop');
+      setCurrentPage('summary');
     } catch (error) {
       console.error('Помилка при оформленні замовлення:', error);
       alert('Не вдалося оформити замовлення. Спробуйте пізніше.');
@@ -52,6 +76,9 @@ function App() {
           <CartPage
             cartItems={cartItems}
             onCheckout={() => setCurrentPage('checkout')}
+            updateQuantity={updateQuantity}
+            removeFromCart={removeFromCart}
+            clearCart={clearCart}
           />
         );
       case 'checkout':
@@ -61,6 +88,14 @@ function App() {
             onOrderSubmit={handleOrderSubmit}
           />
         );
+      case 'summary': {
+        return (
+          <OrderSummaryPage
+            order={lastOrder}
+            onGoHome={() => setCurrentPage('shop')}
+          />
+        );
+      }
       default:
         return null;
     }
